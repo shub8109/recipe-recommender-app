@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A recipe recommender app that suggests meals based on ingredients, dietary preferences, cuisine, and cooking time."
+    />
+    <title>Recipe Recommender App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="hero">
+      <div class="hero__content">
+        <h1>Recipe Recommender App</h1>
+        <p class="hero__text">
+          Find meal ideas using ingredients you already have, plus optional dietary filters,
+          cuisine choices, and cooking-time preferences.
+        </p>
+      </div>
+    </header>
+
+    <main id="main-content" class="layout">
+      <section class="panel form-panel" aria-labelledby="form-heading">
+        <div class="section-heading">
+          <h2 id="form-heading">Tell us what is in your kitchen</h2>
+          <p>Enter ingredients and choose the filters that matter to you.</p>
+        </div>
+
+        <form id="recipe-form" novalidate>
+          <div class="field-group">
+            <label for="ingredients">Available ingredients <span aria-hidden="true"></span></label>
+            <p class="field-hint" id="ingredients-hint">
+              Separate ingredients with commas. Example: tomato, onion, spinach, rice
+            </p>
+            <textarea
+              id="ingredients"
+              name="ingredients"
+              rows="4"
+              placeholder="tomato, onion, spinach, rice"
+              aria-describedby="ingredients-hint"
+              required
+            ></textarea>
+          </div>
+
+          <fieldset class="checkbox-group">
+            <legend>Dietary preferences</legend>
+            <div class="checkbox-grid">
+              <label><input type="checkbox" name="dietary" value="vegetarian" /> Vegetarian</label>
+              <label><input type="checkbox" name="dietary" value="vegan" /> Vegan</label>
+              <label><input type="checkbox" name="dietary" value="gluten free" /> Gluten free</label>
+              <label><input type="checkbox" name="dietary" value="dairy free" /> Dairy free</label>
+              <label><input type="checkbox" name="dietary" value="ketogenic" /> Ketogenic</label>
+              <label><input type="checkbox" name="dietary" value="pescetarian" /> Pescetarian</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="checkbox-group">
+            <legend>Intolerances</legend>
+            <div class="checkbox-grid">
+              <label><input type="checkbox" name="intolerances" value="dairy" /> Dairy</label>
+              <label><input type="checkbox" name="intolerances" value="egg" /> Egg</label>
+              <label><input type="checkbox" name="intolerances" value="gluten" /> Gluten</label>
+              <label><input type="checkbox" name="intolerances" value="peanut" /> Peanut</label>
+              <label><input type="checkbox" name="intolerances" value="seafood" /> Seafood</label>
+              <label><input type="checkbox" name="intolerances" value="soy" /> Soy</label>
+            </div>
+          </fieldset>
+
+          <div class="grid-two">
+            <div class="field-group">
+              <label for="mealType">Meal type</label>
+              <select id="mealType" name="mealType">
+                <option value="">Any</option>
+                <option value="breakfast">Breakfast</option>
+                <option value="lunch">Lunch</option>
+                <option value="dinner">Dinner</option>
+                <option value="snack">Snack</option>
+                <option value="dessert">Dessert</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="cuisine">Cuisine</label>
+              <select id="cuisine" name="cuisine">
+                <option value="">Any</option>
+                <option value="American">American</option>
+                <option value="Chinese">Chinese</option>
+                <option value="Indian">Indian</option>
+                <option value="Italian">Italian</option>
+                <option value="Mediterranean">Mediterranean</option>
+                <option value="Mexican">Mexican</option>
+                <option value="Thai">Thai</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-two">
+            <div class="field-group">
+              <label for="maxReadyTime">Maximum cook time (minutes)</label>
+              <input id="maxReadyTime" name="maxReadyTime" type="number" min="1" max="240" placeholder="30" />
+            </div>
+
+            <div class="field-group">
+              <label for="limit">Number of recommendations</label>
+              <select id="limit" name="limit">
+                <option value="4">4</option>
+                <option value="6">6</option>
+                <option value="8" selected>8</option>
+                <option value="10">10</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="submit" class="button button--primary">Get recommendations</button>
+            <button type="reset" class="button button--secondary">Clear form</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="results-heading">
+        <div class="section-heading sticky-heading">
+          <div>
+            <h2 id="results-heading">Recommended recipes</h2>
+            <p>Results appear here after you search.</p>
+          </div>
+          <div id="result-count" class="result-count" aria-live="polite"></div>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite">
+          Add your ingredients and press “Get recommendations” to begin.
+        </div>
+
+        <div id="results" class="results-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Built with HTML, CSS, JavaScript, Node.js, Netlify Functions, and the Spoonacular API.
+      </p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
